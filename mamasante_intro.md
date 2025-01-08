@@ -58,11 +58,11 @@ Like so,
 ``` r
 head(data_slim, 5)
 #>      month positive tested
-#> 1 2017.000      204   1000
-#> 2 2017.083      224   1000
-#> 3 2017.167      234   1000
-#> 4 2017.250      256   1000
-#> 5 2017.333      284   1000
+#> 1 Jan 2017      204   1000
+#> 2 Feb 2017      224   1000
+#> 3 Mar 2017      234   1000
+#> 4 Apr 2017      256   1000
+#> 5 May 2017      284   1000
 ```
 
 ## Running a pMCMC fitting
@@ -98,7 +98,7 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmpmi00Wr/devtools_install_634c1e812c39/00LOCK-file634c50154b93/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpoFikj4/devtools_install_44b035a85a3e/00LOCK-file44b022cd161e/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -108,14 +108,14 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmpmi00Wr/devtools_install_634c7d4d5dd2/00LOCK-file634c630340a/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpoFikj4/devtools_install_44b067483b4b/00LOCK-file44b03d05455b/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
-#> Finished 10 steps in 42 secs
-#> Time difference of 46.30365 secs
+#> Finished 10 steps in 39 secs
+#> Time difference of 41.67927 secs
 ```
 
 ## Visualising output
@@ -124,20 +124,7 @@ We can then visualise how well the pMCMC fit to the prevalence data, as
 well as unobserved transmission metrics like clinical incidence in the
 entire population and the entomological inoculation rate (EIR).
 
-    #> 
-    #> Attaching package: 'dplyr'
-    #> The following objects are masked from 'package:stats':
-    #> 
-    #>     filter, lag
-    #> The following objects are masked from 'package:base':
-    #> 
-    #>     intersect, setdiff, setequal, union
     #> Warning: package 'cowplot' was built under R version 4.4.2
-    #> 
-    #> Attaching package: 'cowplot'
-    #> The following object is masked from 'package:patchwork':
-    #> 
-    #>     align_plots
 
 ``` r
 result$output
