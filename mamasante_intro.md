@@ -164,7 +164,7 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpUd5GHp/devtools_install_6b7c2e073ed0/00LOCK-file6b7c3c026484/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmp8o7QNv/devtools_install_634c5f107b4e/00LOCK-file634ca6b706b/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -174,14 +174,14 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpUd5GHp/devtools_install_6b7c64db87/00LOCK-file6b7c37344919/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmp8o7QNv/devtools_install_634c3f5277f2/00LOCK-file634c5150e2c/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
-#> Finished 10 steps in 47 secs
-#> Time difference of 51.54278 secs
+#> Finished 10 steps in 1 mins
+#> Time difference of 74.57112 secs
 ```
 
 ## Visualising output
@@ -252,4 +252,4 @@ ggplot(data=history.dfs[['betaa']])+
   theme_minimal()
 ```
 
-![](C:/Users/jthicks/AppData/Local/Temp/RtmpWsMxeU/preview-74ec9d55a84.dir/mamasante_intro_files/figure-gfm/unnamed-chunk-1-1.png)![](C:/Users/jthicks/AppData/Local/Temp/RtmpWsMxeU/preview-74ec9d55a84.dir/mamasante_intro_files/figure-gfm/unnamed-chunk-1-2.png)![](C:/Users/jthicks/AppData/Local/Temp/RtmpWsMxeU/preview-74ec9d55a84.dir/mamasante_intro_files/figure-gfm/unnamed-chunk-1-3.png)![](C:/Users/jthicks/AppData/Local/Temp/RtmpWsMxeU/preview-74ec9d55a84.dir/mamasante_intro_files/figure-gfm/unnamed-chunk-1-4.png)
+![](images/unnamed-chunk-1-1.png)![](images/unnamed-chunk-1-2.png)![](images/unnamed-chunk-1-3.png)![](images/unnamed-chunk-1-4.png)
