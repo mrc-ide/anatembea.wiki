@@ -143,4 +143,4 @@ entire population and the entomological inoculation rate (EIR).
 result$output
 ```
 
-![](/mamasante.wiki/images/unnamed-chunk-2-1.png)<!-- -->
+![](images/unnamed-chunk-2-1.png)<!-- -->
