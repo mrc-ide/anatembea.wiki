@@ -55,71 +55,23 @@ be a data frame with at least three columns:
 
 Like so,
 
+    #> 
+    #> Attaching package: 'dplyr'
+    #> The following objects are masked from 'package:stats':
+    #> 
+    #>     filter, lag
+    #> The following objects are masked from 'package:base':
+    #> 
+    #>     intersect, setdiff, setequal, union
+
 ``` r
-data_slim <- dplyr::select(mamasante::data_sim,month,positive,tested)
-data_slim
-#>       month positive tested
-#> 1  2015.000       57    181
-#> 2  2015.083       59    234
-#> 3  2015.167       54    172
-#> 4  2015.250       68    231
-#> 5  2015.333       82    274
-#> 6  2015.417       68    230
-#> 7  2015.500       48    185
-#> 8  2015.583       59    239
-#> 9  2015.667       60    167
-#> 10 2015.750       94    187
-#> 11 2015.833       97    217
-#> 12 2015.917       44    129
-#> 13 2016.000       92    271
-#> 14 2016.083       95    231
-#> 15 2016.167       78    200
-#> 16 2016.250       63    146
-#> 17 2016.333      114    255
-#> 18 2016.417       89    207
-#> 19 2016.500       56    138
-#> 20 2016.583       96    254
-#> 21 2016.667       76    248
-#> 22 2016.750       51    162
-#> 23 2016.833       63    278
-#> 24 2016.917       53    189
-#> 25 2017.000       54    175
-#> 26 2017.083       34    186
-#> 27 2017.167       52    216
-#> 28 2017.250       46    266
-#> 29 2017.333       68    250
-#> 30 2017.417       84    304
-#> 31 2017.500       60    134
-#> 32 2017.583      137    284
-#> 33 2017.667       82    195
-#> 34 2017.750       82    209
-#> 35 2017.833       92    249
-#> 36 2017.917       99    259
-#> 37 2018.000      117    298
-#> 38 2018.083       81    184
-#> 39 2018.167       74    223
-#> 40 2018.250       74    236
-#> 41 2018.333       70    212
-#> 42 2018.417       75    230
-#> 43 2018.500       51    178
-#> 44 2018.583       62    257
-#> 45 2018.667       41    187
-#> 46 2018.750       52    266
-#> 47 2018.833       45    214
-#> 48 2018.917       10     73
-#> 49 2019.000       51    219
-#> 50 2019.083       80    244
-#> 51 2019.167       86    251
-#> 52 2019.250       43    180
-#> 53 2019.333       66    210
-#> 54 2019.417       52    199
-#> 55 2019.500       50    209
-#> 56 2019.583       34    174
-#> 57 2019.667       46    300
-#> 58 2019.750       31    241
-#> 59 2019.833       35    265
-#> 60 2019.917       43    223
-#> 61 2020.000       33    266
+head(data_slim, 5)
+#>      month positive tested
+#> 1 Jan 2017      204   1000
+#> 2 Feb 2017      224   1000
+#> 3 Mar 2017      234   1000
+#> 4 Apr 2017      256   1000
+#> 5 May 2017      284   1000
 ```
 
 ## Running a pMCMC fitting
@@ -141,17 +93,8 @@ of actions is as follows:
 ``` r
 result <- mamasante::run_pmcmc(data_raw=data_slim,
                        n_particles=50,
-                       proposal_matrix = matrix(1),
                        target_prev = 0.4,
-                       target_prev_group = 'u5',
-                       max_param=125,
-                       prop_treated = 0.4,
-                       n_steps = 10,
-                       seed = 1L,
-                       start_pf_time = 30*12,
-                       comparison = 'u5',
-                       initial = 'informed',
-                       state_check = 0)
+                       n_steps = 10)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'odin.model.stripped.seasonal9f89af4b' ...
 #>      ** using staged installation
@@ -164,7 +107,7 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmp8o7QNv/devtools_install_634c5f107b4e/00LOCK-file634ca6b706b/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpyCCMvT/devtools_install_7ad015434398/00LOCK-file7ad06933463f/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -174,14 +117,14 @@ result <- mamasante::run_pmcmc(data_raw=data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmp8o7QNv/devtools_install_634c3f5277f2/00LOCK-file634c5150e2c/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpyCCMvT/devtools_install_7ad04dbf5030/00LOCK-file7ad045926e8/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
-#> Finished 10 steps in 1 mins
-#> Time difference of 74.57112 secs
+#> Finished 10 steps in 38 secs
+#> Time difference of 40.74919 secs
 ```
 
 ## Visualising output
@@ -190,66 +133,7 @@ The figure sizes have been customised so that you can easily put two
 images side-by-side.
 
 ``` r
-library(dplyr)
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
-measure_names <- c('prev_05','clininc_all','EIR','betaa')
-months <- data_slim$month
-
-timelength <- length(months)
-num_months <- length(result$history[1,1,])
-start_month_index <- (num_months-timelength+1)
-
-  mcmc <- result$mcmc[,]
-  ar <- 1 - coda::rejectionRate(coda::as.mcmc(mcmc))
-  ess <- coda::effectiveSize(coda::as.mcmc(mcmc))
-  pars_list <- names(mcmc)
-
-history.dfs <- lapply(measure_names,function(x){
-  as.data.frame(t(result$history[x,,start_month_index:num_months]))%>%
-        dplyr::mutate(month=months)%>%
-    reshape2::melt(id='month')%>%
-    dplyr::group_by(month)%>%
-    dplyr::summarise(median=median(value),
-              upper=quantile(value,probs=0.975),
-              lower=quantile(value,probs=0.025))%>%
-    dplyr::mutate(measure=x)
-})
-names(history.dfs) <- measure_names
-
-library('ggplot2')
-
-ggplot(data=history.dfs[['prev_05']])+
-  geom_ribbon(aes(x=month,ymin=lower,ymax=upper),fill='lightblue')+
-  geom_line(aes(x=month,y=median),color='darkblue')+
-  geom_point(data=data_slim,aes(x=month,y=positive/tested),fill='black')+
-  theme_minimal()
-
-ggplot(data=history.dfs[['clininc_all']])+
-  geom_ribbon(aes(x=month,ymin=lower,ymax=upper),fill='lightblue')+
-  geom_line(aes(x=month,y=median),color='darkblue')+
-  facet_grid(.~measure)+
-  theme_minimal()
-
-ggplot(data=history.dfs[['EIR']])+
-  geom_ribbon(aes(x=month,ymin=lower,ymax=upper),fill='lightblue')+
-  geom_line(aes(x=month,y=median),color='darkblue')+
-  facet_grid(.~measure)+
-  scale_y_log10()+
-  theme_minimal()
-
-ggplot(data=history.dfs[['betaa']])+
-  geom_ribbon(aes(x=month,ymin=lower,ymax=upper),fill='lightblue')+
-  geom_line(aes(x=month,y=median),color='darkblue')+
-  facet_grid(.~measure)+
-  scale_y_log10()+
-  theme_minimal()
+result$output
 ```
 
-![](images/unnamed-chunk-1-1.png)![](images/unnamed-chunk-1-2.png)![](images/unnamed-chunk-1-3.png)![](images/unnamed-chunk-1-4.png)
+![](Q:/mamasante/mamasante.wiki/images/unnamed-chunk-2-1.png)<!-- -->
