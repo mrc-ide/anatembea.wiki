@@ -1,83 +1,78 @@
-Inferring dynamics of malaria transmission and burden from malaria
-prevalence at first antenatal visit
+Using MAMASANTE to Reconstruct Transmission Patterns: A Vignette
 ================
 2025-01-09
 
-In this vignette we will show you how to use mamasante to reconstruct
-patterns of transmission intensity, seasonality and burden within a
-setting where women are screened for malaria (using a rapid diagnostic
-test or by slide microscopy) and this data - number positive and number
-screened - is available at a monthly cadence (see later vignettes for
-settings where difference cadences or data can be stratified (e.g. by
-gravidity)).
+In this vignette, we demonstrate how to use MAMASANTE to reconstruct
+patterns of transmission intensity, seasonality, and malaria burden in
+settings where women are screened for malaria (using either rapid
+diagnostic tests or slide microscopy) with data available at a monthly
+cadence. Later vignettes will explore scenarios involving different data
+cadences or stratifications (e.g., by gravidity).
 
-mamasante is a tool for applying Dust, Odin, and MCState to fit a
-semi-stochastic mechanistic disease transmission model to continuously
-collected prevalence data using particle Markov chain Monte Carlo
-(pMCMC). Specifically, this package has been developed to fit a
-semi-stochastic version of ‘malariasimulation’ to monthly malaria
-prevalence among pregnant women at first antenatal care (ANC) visit.
-This vignette walks through a simple example and describes various
-options and settings that can be applied.
+MAMASANTE is a tool designed to integrate Dust, Odin, and MCState
+frameworks for fitting a semi-stochastic mechanistic disease
+transmission model to continuously collected prevalence data using
+particle Markov chain Monte Carlo (pMCMC). This package specifically
+fits a semi-stochastic version of the ‘malariasimulation’ model to
+monthly malaria prevalence among pregnant women at their first antenatal
+care (ANC1) visit. This vignette walks through a simple example and
+outlines various configurable options and settings.
 
 ## Understanding
 
-In the deterministic version of ‘malariasimulation,’ seasonal variation
-in malaria transmission intensity is controlled by a Fourier series
-whose coefficients have been previously estimated from historical
-rainfall data. Different Fourier series equations have been estimated
-for each administrative area (level 1) across 80 countries, but as these
-are smoothed averages of rainfall, year-on-year differences in rainfall
-and therefore malaria transmission intensity are not captured resulting
-in non-realistic, rigidly cyclical model estimates. While this provides
-a decent seasonal profile for fitting cross-sectional data collected
-every few years (as occurs with Demographic Health Surveys and Malaria
-Indicator Surveys), this method is not flexible enough for fitting the
-model to monthly prevalence data, as collected at ANC1.
+In the deterministic version of ‘malariasimulation’, seasonal variation
+in malaria transmission intensity is governed by a Fourier series, with
+coefficients pre-estimated from historical rainfall data. While this
+method provides reasonable seasonal profiles for fitting cross-sectional
+data collected at multi-year intervals (such as data from Demographic
+Health Surveys or Malaria Indicator Surveys), it lacks the flexibility
+required for fitting models to monthly prevalence data collected through
+ANC1.
 
-To provide more flexibility, we have replaced this seasonal mechanism
-with a stochastic process, in which the emergence rate of adult
-mosquitoes from pupae varies in a random-walk. Each month, the change in
-mosquito emergence rate is determined by a normally distributed random
-variable, *δ*, and a volatility constant, *σ*. To ensure *β* values
-remains realistic, the upper limit of the random walk was restricted to
-*β_max*. The pMCMC then filters likely trajectories of the emergence
-rate by comparing observed prevalence with that estimated by the model,
-given the emergence rate trend. The output provides a posterior
-distribution of likely model trajectories. Because the relationship
-between mosquito emergence rate and infection prevalence is defined by a
-mechanistic model, we can extract trends in other relevant indicators,
-such as the entomological inoculation rate (EIR) or clinical incidence,
-which are difficult to observe directly.
+To enhance flexibility, we replaced the deterministic seasonal mechanism
+with a stochastic process. Specifically, mosquito emergence rates now
+vary according to a random-walk process, where the monthly change in
+mosquito emergence rate is modelled as: Emergence rate change =
+*δ*∼*N*(0,*σ*).
+
+Here, *σ* is a volatility constant, and *β*, the mosquito emergence
+rate, is constrained by an upper limit *βmax* to maintain realism. The
+pMCMC filters likely emergence rate trajectories by comparing the
+observed prevalence with the model’s estimated prevalence based on these
+trajectories. The output is a posterior distribution of plausible model
+trajectories.
+
+Since the relationship between mosquito emergence rates and infection
+prevalence is encoded within the mechanistic model, MAMASANTE allows us
+to infer trends in key indicators like the entomological inoculation
+rate (EIR) and clinical incidence, which are otherwise challenging to
+measure directly.
 
 ## Generating a test dataset
 
-At it’s core our approach uses the estimated relationships between
-temporal dynamics of infection prevalence, transmission and clinical
-burden underpinning the model behind malariasimulation. As a result, we
-can use simulations from this model to verify that our inferential
-framework is working as it should. In the package we provide outputs
-from this model parameterised using four canonical seasonality patterns,
-we can then fit mamasante to the infection prevalence observed within
-these datasets to verify that our approach can recapture these seasonal
-dynamics without providing it with any information as to the parameters
-used to generate the simulation.
+At its core, our approach leverages the established relationships
+between temporal infection prevalence dynamics, transmission, and
+clinical burden, as defined in the malariasimulation model.
+Consequently, we can validate the inferential framework by generating
+simulated datasets from the model and verifying that MAMASANTE correctly
+recaptures the underlying seasonal dynamics.
 
-In this example we will use a simulation where patterns of mosquito
-emergence are driven by rainfall patterns observed in Tanga, Tanzania.
-Here rainfall follows a characteristic ‘bimodal’ rainfall pattern with a
-short season in March-May, a longer season November-January, with a dry
-season between May-October. Such bimodality typically represents a
-challenging inferential task for many algorithms attempting to infer
-seasonality.
+For this vignette, we use a simulation based on rainfall patterns in
+Tanga, Tanzania, where rainfall follows a characteristic bimodal
+pattern. This includes:
+
+1.  A short rainy season (March–May)
+2.  A longer rainy season (November–January)
+3.  An extended dry season (June–October)
+
+Bimodal rainfall patterns, such as those in Tanga, often present a
+challenging inferential problem for many algorithms attempting to
+estimate seasonality. However, by applying MAMASANTE, we aim to
+recapture these complex dynamics without supplying the model with prior
+information about the simulation parameters.
 
 The resulting relationship between malaria prevalence, clinical
-incidence, and entomological inoculation rate (EIR) in Tanga, Tanzania
-can be seen below:
-
-    #> Warning in geom_line(aes(x = month, y = prev_05_true), fill = "#1F78B4"):
-    #> Ignoring unknown parameters: `fill`
-    #> Warning: package 'cowplot' was built under R version 4.4.2
+incidence, and EIR in Tanga, Tanzania is illustrated below:
 
 ``` r
 combined_ggplot_true
@@ -141,7 +136,7 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpW2x0ka/devtools_install_4f204fc430e7/00LOCK-file4f2019093c40/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpCqS4x9/devtools_install_36bc1a7724ef/00LOCK-file36bc128cdef/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -151,14 +146,14 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpW2x0ka/devtools_install_4f20261338fa/00LOCK-file4f20283b1faf/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpCqS4x9/devtools_install_36bc46077f3f/00LOCK-file36bc64363917/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
 #> Finished 10 steps in 1 mins
-#> Time difference of 82.94882 secs
+#> Time difference of 80.7847 secs
 ```
 
 ## Visualising output
