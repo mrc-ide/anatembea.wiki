@@ -78,7 +78,7 @@ incidence, and EIR in Tanga, Tanzania is illustrated below:
 combined_ggplot_true
 ```
 
-![](../../vignettes/images/unnamed-chunk-2-1.png)<!-- -->
+![](images/unnamed-chunk-2-1.png)<!-- -->
 
 ## Input Data
 
@@ -166,4 +166,4 @@ entire population and the entomological inoculation rate (EIR).
 result$output
 ```
 
-![](../../vignettes/images/unnamed-chunk-4-1.png)<!-- -->
+![](images/unnamed-chunk-4-1.png)<!-- -->
