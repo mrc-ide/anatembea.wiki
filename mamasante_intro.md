@@ -79,7 +79,11 @@ can be seen below:
     #> Ignoring unknown parameters: `fill`
     #> Warning: package 'cowplot' was built under R version 4.4.2
 
-![](images/unnamed-chunk-1-1.png)<!-- -->
+``` r
+combined_ggplot_true
+```
+
+![](images/unnamed-chunk-2-1.png)<!-- -->
 
 ## Input Data
 
@@ -137,7 +141,7 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmpgp1YGW/devtools_install_74ac16fe62/00LOCK-file74ac5fb022c8/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpW2x0ka/devtools_install_4f204fc430e7/00LOCK-file4f2019093c40/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -147,14 +151,14 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/Rtmpgp1YGW/devtools_install_74ac2c3f4f4e/00LOCK-file74ac55f6309e/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpW2x0ka/devtools_install_4f20261338fa/00LOCK-file4f20283b1faf/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
-#> Finished 10 steps in 2 mins
-#> Time difference of 102.0461 secs
+#> Finished 10 steps in 1 mins
+#> Time difference of 82.94882 secs
 ```
 
 ## Visualising output
@@ -167,4 +171,4 @@ entire population and the entomological inoculation rate (EIR).
 result$output
 ```
 
-![](images/unnamed-chunk-3-1.png)<!-- -->
+![](images/unnamed-chunk-4-1.png)<!-- -->
