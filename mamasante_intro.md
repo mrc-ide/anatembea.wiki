@@ -9,6 +9,8 @@ diagnostic tests or slide microscopy) with data available at a monthly
 cadence. Later vignettes will explore scenarios involving different data
 cadences or stratifications (e.g., by gravidity).
 
+## Understanding our approach
+
 MAMASANTE is a tool designed to integrate Dust, Odin, and MCState
 frameworks for fitting a semi-stochastic mechanistic disease
 transmission model to continuously collected prevalence data using
@@ -17,8 +19,6 @@ fits a semi-stochastic version of the ‘malariasimulation’ model to
 monthly malaria prevalence among pregnant women at their first antenatal
 care (ANC1) visit. This vignette walks through a simple example and
 outlines various configurable options and settings.
-
-## Understanding
 
 In the deterministic version of ‘malariasimulation’, seasonal variation
 in malaria transmission intensity is governed by a Fourier series, with
@@ -136,7 +136,7 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>          |          ^
 #>      gcc  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG     -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"     -O2 -Wall -gdwarf-2 -mfpmath=sse -msse2 -mstackrealign  -UNDEBUG -Wall -pedantic -g -O0 -c registration.c -o registration.o
 #>      gcc -shared -static-libgcc -o odin.model.stripped.seasonal9f89af4b.dll tmp.def odin.o registration.o -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpCqS4x9/devtools_install_36bc1a7724ef/00LOCK-file36bc128cdef/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpaAQyDv/devtools_install_5ee45d2217ae/00LOCK-file5ee4eb6212a/00new/odin.model.stripped.seasonal9f89af4b/libs/x64
 #>   ─  DONE (odin.model.stripped.seasonal9f89af4b)
 #> ── R CMD INSTALL ───────────────────────────────────────────────────────────────
 #>   ─  installing *source* package 'dusta76758ba' ...
@@ -146,14 +146,14 @@ result <- mamasante::run_pmcmc(data_raw=tanga_data_slim,
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c cpp11.cpp -o cpp11.o
 #>      g++ -std=gnu++17  -I"C:/PROGRA~1/R/R-44~1.1/include" -DNDEBUG  -I'C:/Users/jthicks/AppData/Local/R/win-library/4.4/cpp11/include'   -I"C:/rtools44/x86_64-w64-mingw32.static.posix/include"  -I"C:/Users/jthicks/AppData/Local/R/win-library/4.4/dust/include" -DHAVE_INLINE -fopenmp    -O2 -Wall  -mfpmath=sse -msse2 -mstackrealign  -Wall -pedantic -c dust.cpp -o dust.o
 #>      g++ -std=gnu++17 -shared -s -static-libgcc -o dusta76758ba.dll tmp.def cpp11.o dust.o -fopenmp -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib/x64 -LC:/rtools44/x86_64-w64-mingw32.static.posix/lib -LC:/PROGRA~1/R/R-44~1.1/bin/x64 -lR
-#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpCqS4x9/devtools_install_36bc46077f3f/00LOCK-file36bc64363917/00new/dusta76758ba/libs/x64
+#>      installing to C:/Users/jthicks/AppData/Local/Temp/RtmpaAQyDv/devtools_install_5ee43601112a/00LOCK-file5ee44cf4739/00new/dusta76758ba/libs/x64
 #>   ─  DONE (dusta76758ba)
 #> 
 #> Optimizing initial EIR based on target prevalence.
 #> Initial EIR set to 29.3.
 #> Running chain 1 / 1
-#> Finished 10 steps in 1 mins
-#> Time difference of 80.7847 secs
+#> Finished 10 steps in 2 mins
+#> Time difference of 107.5294 secs
 ```
 
 ## Visualising output
